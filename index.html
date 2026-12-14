@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Savannah Raine ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a2c36;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            opacity: 0.9;
+            user-select: none;
+        }
+
+        .fall-down {
+            top: -50px;
+            animation-name: fallDown;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        .float-up {
+            bottom: -50px;
+            animation-name: floatUp;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+            100% { transform: translateY(-110vh) rotate(-360deg); opacity: 0; }
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(214, 51, 108, 0.25);
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .hidden { display: none; }
+
+        h1 { color: #d6336c; margin-bottom: 8px; }
+
+        .question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 15px 0 5px 0;
+        }
+
+        .hint {
+            font-size: 0.9rem;
+            color: #7a5c66;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #f3a6c0;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"]:focus { border-color: #d6336c; }
+
+        button {
+            background-color: #d6336c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        button:hover { background-color: #b82558; }
+        button:active { transform: scale(0.95); }
+
+        .error {
+            color: #e03131;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            min-height: 20px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #862e4c;
+            margin-bottom: 18px;
+        }
+
+        .counter-box {
+            background-color: #ffe3ec;
+            border: 2px dashed #f06595;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 20px;
+        }
+
+        .counter-label {
+            font-size: 0.85rem;
+            color: #a61e4d;
+            margin: 0 0 6px 0;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .counter-numbers { font-size: 1.05rem; color: #4a2c36; }
+
+        .counter-numbers span {
+            font-weight: bold;
+            color: #d6336c;
+            font-size: 1.2rem;
+        }
+
+        .love-note {
+            background-color: #fff0f5;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.6;
+            border: 1px solid #ffccd5;
+            margin-bottom: 20px;
+        }
+
+        .burst-btn {
+            background-color: #ff6b8b;
+            font-size: 0.95rem;
+            padding: 10px 22px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(255, 107, 139, 0.35);
+        }
+
+        .burst-btn:hover { background-color: #f03e6b; }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="card">
+        <h1>🔒 Private Access</h1>
+        <p class="question">Are you really Savannah Raine?</p>
+        <p class="hint">Prove it by entering our special date (e.g., Month DD, YYYY):</p>
+        
+        <input type="text" id="date-input" placeholder="Enter date here...">
+        <button onclick="checkDate()">Unlock ❤️</button>
+        
+        <p id="error-message" class="error"></p>
+    </div>
+
+    <!-- MAIN WEBSITE CONTENT -->
+    <div id="main-content" class="card hidden">
+        <h1>HELLO PALANGGING 💖✨🥰</h1>
+        <p class="subtitle">Together since May 11, 2025</p>
+
+        <div class="counter-box">
+            <p class="counter-label">We've been loving each other for:</p>
+            <div id="time-together" class="counter-numbers">Calculating...</div>
+        </div>
+
+        <div class="love-note">
+            <p>I made this little corner of the internet just for you. Thank you for being my favorite person, my best friend, and my everything.</p>
+            <p>I love you endlessly, Palangging! 🌹💕</p>
+        </div>
+
+        <button class="burst-btn" onclick="heartBurst(25)">Tap for Extra Love 💖</button>
+    </div>
+
+    <script>
+        const heartsContainer = document.getElementById("hearts-container");
+        const heartEmojis = ["❤️", "💖", "💕", "💗", "💓", "💞", "🥰"];
+        let heartInterval = null;
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            const size = Math.random() * 20 + 16;
+            heart.style.fontSize = size + "px";
+            const duration = Math.random() * 2.5 + 3.5;
+            heart.style.animationDuration = duration + "s";
+
+            if (Math.random() > 0.5) {
+                heart.classList.add("fall-down");
+            } else {
+                heart.classList.add("float-up");
+            }
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        function heartBurst(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(createHeart, i * 60);
+            }
+        }
+
+        function updateCounter() {
+            const startDate = new Date("May 11, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("time-together").innerHTML = 
+                `<span>${days}</span> Days, <span>${hours}</span> Hrs, <span>${minutes}</span> Mins, <span>${seconds}</span> Secs`;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        function checkDate() {
+            const userInput = document.getElementById("date-input").value.trim();
+            const errorMessage = document.getElementById("error-message");
+            
+            if (userInput.toLowerCase() === "may 11, 2025") {
+                document.getElementById("login-screen").classList.add("hidden");
+                document.getElementById("main-content").classList.remove("hidden");
+                
+                heartBurst(30);
+                if (!heartInterval) {
+                    heartInterval = setInterval(createHeart, 200);
+                }
+            } else {
+                errorMessage.textContent = "Hmm, that's not right! Are you sure you're Savannah? 🥺";
+            }
+        }
+
+        document.getElementById("date-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkDate();
+            }
+        });
+    </script>
+
+</body>
+</html>
